@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <title>School Clubs - O.B. Montessori Center</title>
+    <style>
+        :root {
+            --primary-color: #1a3a5c;      
+            --secondary-color: #8b1538;     
+            --accent-color: #5cbdb9;       
+            --yellow: #f5c242;              
+            --light-bg: #fef9e7;            
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #e8f6f6 0%, #d4f1f1 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Navigation */
+        .navbar {
+            background: var(--primary-color) ;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+            margin: 0 10px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: #ffd700;
+        }
+        
+        .main-content {
+            padding: 60px 0 80px;
+        }
+        
+        .main-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #4da8a4 100%);
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .card-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+            color: white;
+        }
+        
+        .card-header p {
+            margin: 10px 0 0;
+            color: #e8f6f6;
+            font-size: 1rem;
+        }
+        
+        .card-body {
+            padding: 50px 35px 60px;
+            min-height: 400px;
+        }
+        
+        .form-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .form-select {
+            border: 2px solid var(--accent-color);
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .form-select:focus {
+            border-color: #4da8a4;
+            box-shadow: 0 0 0 0.2rem rgba(92, 189, 185, 0.25);
+        }
+        
+        #output {
+            background: linear-gradient(135deg, #e8f6f6 0%, #d4f1f1 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            border-left: 5px solid var(--accent-color);
+            white-space: pre-wrap;
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.8;
+            display: none;
+        }
+        
+        #output:not(:empty) {
+            display: block;
+        }
+        
+        /* this is for my footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- this is my navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-mortarboard-fill me-2"></i>O.B. Montessori Center
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="calculator.html"><i class="bi bi-calculator me-1"></i>GWA Calculator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="clubs.html"><i class="bi bi-people me-1"></i>School Clubs</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="main-card">
+                <div class="card-header">
+                    <h1><i class="bi bi-people-fill me-2"></i>School Clubs Information</h1>
+                    <p>Discover and join our amazing school clubs!</p>
+                </div>
+                <div class="card-body">
+                    <label for="clubSelect" class="form-label">
+                        <i class="bi bi-search me-2"></i>Select a Club to View Details:
+                    </label>
+                    <select class="form-select" id="clubSelect" py-input="display_club_info">
+                        <option value="">Choose a club</option>
+                            <option value="CommArts">Comm Arts Club</option>
+                            <option value="SocSci">SocSci Club</option>
+                            <option value="Science">Science Club</option>
+                            <option value="Math">Math Club</option>
+                            <option value="Band">Band Club</option>
+                            <option value="Dance">Dance Club</option>
+                            <option value="Glee">Glee Club</option>
+                    </select>
+                    
+                    <div id="output"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- this is my footer! -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 O.B. Montessori Center - Fairview | ICT 10 Q2 Project</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <py-config>
+        [[fetch]]
+        files = ["clubs.py"]
+    </py-config>
+    <script type="py" src="clubs.py"></script>
+</body>
+</html>
